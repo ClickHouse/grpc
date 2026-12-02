@@ -1178,7 +1178,12 @@ static tsi_result add_subject_alt_names_properties_to_peer(
       char ntop_buf[INET6_ADDRSTRLEN];
       int af;
 
-#if OPENSSL_VERSION_NUMBER >= 0x10100000L
+#if OPENSSL_VERSION_NUMBER >= 0x40100000L
+      if (ASN1_STRING_get_length(subject_alt_name->d.iPAddress) == 4) {
+        af = AF_INET;
+      } else if (ASN1_STRING_get_length(subject_alt_name->d.iPAddress) == 16) {
+        af = AF_INET6;
+#elif OPENSSL_VERSION_NUMBER >= 0x10100000L
       if (ASN1_STRING_length(subject_alt_name->d.iPAddress) == 4) {
         af = AF_INET;
       } else if (ASN1_STRING_length(subject_alt_name->d.iPAddress) == 16) {
